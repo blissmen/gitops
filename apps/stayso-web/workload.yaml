@@ -23,7 +23,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: stayso-web
-          image: ghcr.io/blissmen/staysoclean-web:pending-release
+          image: ghcr.io/blissmen/staysoclean-web@sha256:3c913678f55f1d204f8da9d47a9877896bea0bf897647743a6c5d280380a55cd
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
