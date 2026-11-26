@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: stayso-web
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: stayso-web.example.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: stayso-web
+                port:
+                  name: http

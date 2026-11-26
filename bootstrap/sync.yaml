@@ -1,0 +1,26 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: blissmen-gitops
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/blissmen/gitops.git
+  ref:
+    branch: main
+  secretRef:
+    name: blissmen-gitops-read
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: blissmen-production
+  namespace: flux-system
+spec:
+  interval: 5m
+  path: ./clusters/production
+  prune: true
+  timeout: 5m
+  sourceRef:
+    kind: GitRepository
+    name: blissmen-gitops
