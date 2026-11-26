@@ -5,7 +5,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: stayso-web.example.invalid
+    - host: staysoclean.com
       http:
         paths:
           - path: /

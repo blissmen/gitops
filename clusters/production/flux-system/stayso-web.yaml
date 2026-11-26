@@ -9,7 +9,7 @@ spec:
   prune: true
   wait: true
   timeout: 5m
-  suspend: true
+  suspend: false
   sourceRef:
     kind: GitRepository
     name: blissmen-gitops
