@@ -1,0 +1,1 @@
+# gitops\n\nRepository initialized for GitOps configuration and deployment manifests.\n
