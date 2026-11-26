@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cloudflared-to-stayso-web
+  namespace: trading
+  labels:
+    app.kubernetes.io/part-of: stayso
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: cloudflared
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: general
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: stayso-web
+      ports:
+        - protocol: TCP
+          port: 8080
